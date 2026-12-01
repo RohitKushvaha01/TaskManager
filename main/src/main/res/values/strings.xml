@@ -223,4 +223,14 @@
 
     <string name="task_manager_pro_uppercase">TASK MANAGER PRO</string>
 
+    <!-- Pro benefit: shown only when the Pro module reports that this build
+         actually serves ads -->
+    <string name="no_ads">No ads</string>
+    <string name="no_ads_desc">Pro removes the full-screen ads between your actions</string>
+
+    <!-- Ads (rendered only when the Pro module reports that consent choices
+         must be reachable; the open source build never shows this row) -->
+    <string name="ad_privacy_options">Ad privacy options</string>
+    <string name="ad_privacy_options_desc">Review or change your consent for personalised ads</string>
+
 </resources>

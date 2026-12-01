@@ -47,36 +47,59 @@ private data class ProFeature(
 @Composable
 private fun getFeatures(): List<ProFeature> {
     val scheme = MaterialTheme.colorScheme
-    return listOf(
-        ProFeature(
-            titleRes = strings.battery_stats,
-            descriptionRes = strings.battery_stats_desc,
-            icon = Icons.Outlined.BatteryChargingFull,
-            container = scheme.primaryContainer,
-            content = scheme.onPrimaryContainer
-        ),
-        ProFeature(
-            titleRes = strings.network_monitor,
-            descriptionRes = strings.network_monitor_desc,
-            icon = Icons.Outlined.NetworkCheck,
-            container = scheme.secondaryContainer,
-            content = scheme.onSecondaryContainer
-        ),
-        ProFeature(
-            titleRes = strings.process_pin,
-            descriptionRes = strings.process_pin_desc,
-            icon = Icons.Outlined.PushPin,
-            container = scheme.tertiaryContainer,
-            content = scheme.onTertiaryContainer
-        ),
-        ProFeature(
-            titleRes = strings.usage_notif,
-            descriptionRes = strings.usage_notif_Desc,
-            icon = Icons.Outlined.Notifications,
-            container = scheme.primaryContainer,
-            content = scheme.onPrimaryContainer
-        ),
-    )
+    return buildList {
+        // Free builds are ad supported, and removing ads is the benefit users
+        // notice first. Only claimed when the Pro module reports that this build
+        // actually serves ads.
+        if (bridge?.isAdSupported() == true) {
+            add(
+                ProFeature(
+                    titleRes = strings.no_ads,
+                    descriptionRes = strings.no_ads_desc,
+                    icon = Icons.Outlined.Block,
+                    container = scheme.primaryContainer,
+                    content = scheme.onPrimaryContainer
+                )
+            )
+        }
+
+        add(
+            ProFeature(
+                titleRes = strings.battery_stats,
+                descriptionRes = strings.battery_stats_desc,
+                icon = Icons.Outlined.BatteryChargingFull,
+                container = scheme.primaryContainer,
+                content = scheme.onPrimaryContainer
+            )
+        )
+        add(
+            ProFeature(
+                titleRes = strings.network_monitor,
+                descriptionRes = strings.network_monitor_desc,
+                icon = Icons.Outlined.NetworkCheck,
+                container = scheme.secondaryContainer,
+                content = scheme.onSecondaryContainer
+            )
+        )
+        add(
+            ProFeature(
+                titleRes = strings.process_pin,
+                descriptionRes = strings.process_pin_desc,
+                icon = Icons.Outlined.PushPin,
+                container = scheme.tertiaryContainer,
+                content = scheme.onTertiaryContainer
+            )
+        )
+        add(
+            ProFeature(
+                titleRes = strings.usage_notif,
+                descriptionRes = strings.usage_notif_Desc,
+                icon = Icons.Outlined.Notifications,
+                container = scheme.primaryContainer,
+                content = scheme.onPrimaryContainer
+            )
+        )
+    }
 }
 
 // ── Screen ────────────────────────────────────────────────────────────────────

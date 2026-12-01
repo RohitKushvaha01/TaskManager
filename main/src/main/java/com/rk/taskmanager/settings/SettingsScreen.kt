@@ -1,5 +1,6 @@
 package com.rk.taskmanager.settings
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.ColorLens
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MonitorHeart
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,6 +49,8 @@ import com.rk.bridge.bridge
 )
 @Composable
 fun SettingsScreen(modifier: Modifier = Modifier, navController: NavController) {
+
+    val activity = LocalActivity.current
 
     PreferenceLayout(
         modifier = modifier,
@@ -120,6 +124,22 @@ fun SettingsScreen(modifier: Modifier = Modifier, navController: NavController) 
                 navController.navigate(SettingsRoutes.ProVersion.route)
             },
         )
+
+        // Shown only when the Pro module says a consent choice has to remain
+        // reachable. The open source build has no bridge, so this row simply
+        // never exists there.
+        if (bridge?.isAdPrivacyOptionsRequired() == true) {
+            PreferenceCategory(
+                label = stringResource(strings.ad_privacy_options),
+                description = stringResource(strings.ad_privacy_options_desc),
+                startWidget = {
+                    Icon(imageVector = Icons.Outlined.PrivacyTip, null, tint = MaterialTheme.colorScheme.primary)
+                },
+                onNavigate = {
+                    activity?.let { bridge?.showAdPrivacyOptions(it) }
+                },
+            )
+        }
 
         PreferenceCategory(
             label = stringResource(strings.about),

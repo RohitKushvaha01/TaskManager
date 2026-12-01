@@ -1,5 +1,4 @@
 import java.util.Properties
-val isIzzyOrFdroid = false
 
 
 plugins {
@@ -27,8 +26,8 @@ android {
     }
 
     dependenciesInfo {
-        includeInApk = isIzzyOrFdroid.not()
-        includeInBundle = isIzzyOrFdroid.not()
+        includeInApk = false
+        includeInBundle = false
     }
 
     signingConfigs {
@@ -63,9 +62,9 @@ android {
 
     buildTypes {
         release{
-            isMinifyEnabled = isIzzyOrFdroid.not()
-            isCrunchPngs = isIzzyOrFdroid.not()
-            isShrinkResources = isIzzyOrFdroid.not()
+            isMinifyEnabled = true
+            isCrunchPngs = false
+            isShrinkResources = true
 
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
@@ -83,8 +82,8 @@ android {
         targetSdk = 37
 
         //versioning
-        versionCode = 57
-        versionName = "1.5.7"
+        versionCode = 58
+        versionName = "1.5.8"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -108,23 +107,16 @@ android {
 
 }
 
-tasks.whenTaskAdded {
-    if (isIzzyOrFdroid && name.contains("ArtProfile")) {
-        println("Skipped Task $name")
-        enabled = false
-    }
-}
-
 dependencies {
-
     implementation(libs.androidx.profileinstaller)
     "baselineProfile"(project(":baselineprofile"))
 
     implementation(libs.androidx.room.ktx)
 
-
     if (findProject(":taskmanager_pro") != null) {
         implementation(project(":taskmanager_pro"))
+    }else{
+        println("--------------------------\nThe Pro module is not found the community flavour will be built.--------------------------\n")
     }
     implementation(project(":main"))
 }

@@ -1,3 +1,4 @@
+.kotlin
 *.log
 *.iml
 .gradle

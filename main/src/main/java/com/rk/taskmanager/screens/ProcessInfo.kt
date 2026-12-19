@@ -67,6 +67,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
+import com.rk.bridge.AdBreakpoint
 import com.rk.bridge.bridge
 import com.rk.components.SettingsToggle
 import com.rk.components.TextCard
@@ -230,6 +231,14 @@ suspend fun killProc(proc: ProcessViewModel.Process): Boolean {
     }
 
     com.rk.commons.settings.Settings.kills++
+
+    // A natural break: the dialog is closing and the list is about to update.
+    // Whether an ad actually appears (capping, consent, Pro) is decided entirely
+    // inside :taskmanager_pro.
+    if (killResult) {
+        bridge?.onAdBreakpoint(AdBreakpoint.PROCESS_KILLED)
+    }
+
     return killResult
 }
 

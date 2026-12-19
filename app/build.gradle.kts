@@ -82,8 +82,8 @@ android {
         targetSdk = 37
 
         //versioning
-        versionCode = 58
-        versionName = "1.5.8"
+        versionCode = 59
+        versionName = "1.5.9"
         vectorDrawables {
             useSupportLibrary = true
         }
